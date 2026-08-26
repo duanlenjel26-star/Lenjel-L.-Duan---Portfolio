@@ -1,0 +1,2687 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Social Media Preview -->
+    <meta property="og:title" content="Lenjel Duan | Personal Portfolio">
+    <meta property="og:description"
+        content="Welcome to my personal portfolio — a student journey filled with learning, experiences, achievements, and memories.">
+    <meta property="og:image"
+        content="https://lenjel-duan-portfolio.vercel.app/pictures/pic1.jpg">
+    <meta property="og:url"
+        content="https://lenjel-duan-portfolio.vercel.app/">
+    <meta property="og:type" content="website">
+
+    <!-- Browser Description -->
+    <meta name="description"
+        content="Lenjel Duan's personal portfolio — a collection of student experiences, achievements, memories, and personal growth.">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <title>Lenjel Duan | Personal Portfolio</title>
+
+    <style>
+
+        /* =========================
+           COLOR VARIABLES
+        ========================== */
+
+        :root {
+            --primary: #7c3aed;
+            --primary-dark: #4c1d95;
+            --secondary: #ec4899;
+            --accent: #f59e0b;
+            --navy: #172554;
+            --background: #f8fafc;
+            --section-bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --dark-bg: #111827;
+            --dark-card: #1f2937;
+            --white: #ffffff;
+        }
+
+
+        /* =========================
+           GENERAL
+        ========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont,
+                "Segoe UI", sans-serif;
+            background: var(--background);
+            color: var(--text);
+            transition: background 0.4s, color 0.4s;
+            overflow-x: hidden;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 110px 10%;
+        }
+
+
+        /* =========================
+           NAVIGATION
+        ========================== */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 75px;
+            padding: 0 10%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(124, 58, 237, 0.12);
+            box-shadow: 0 4px 20px rgba(30, 41, 59, 0.06);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--secondary),
+                var(--accent)
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -9px;
+            width: 0;
+            height: 3px;
+            border-radius: 10px;
+            background: linear-gradient(
+                90deg,
+                var(--primary),
+                var(--secondary)
+            );
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+
+        /* =========================
+           HAMBURGER MENU
+        ========================== */
+
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--secondary)
+            );
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 20px;
+            box-shadow: 0 6px 18px rgba(91, 33, 182, 0.25);
+        }
+
+
+        /* =========================
+           DARK MODE BUTTON
+        ========================== */
+
+        #themeBtn {
+            border: none;
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--secondary)
+            );
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 17px;
+            box-shadow: 0 6px 18px rgba(91, 33, 182, 0.25);
+            transition: 0.3s;
+        }
+
+        #themeBtn:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+
+
+        /* =========================
+           HOME
+        ========================== */
+
+        #home {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 80px;
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 78% 22%,
+                    rgba(236, 72, 153, 0.20),
+                    transparent 24%
+                ),
+                radial-gradient(
+                    circle at 15% 75%,
+                    rgba(124, 58, 237, 0.18),
+                    transparent 28%
+                ),
+                linear-gradient(
+                    135deg,
+                    #fff7fb 0%,
+                    #f7f5ff 45%,
+                    #eef6ff 100%
+                );
+        }
+
+        #home::before,
+        #home::after {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            filter: blur(35px);
+            opacity: 0.35;
+            z-index: 0;
+        }
+
+        #home::before {
+            background: linear-gradient(135deg, #a78bfa, #f9a8d4);
+            right: -170px;
+            top: -180px;
+        }
+
+        #home::after {
+            background: linear-gradient(135deg, #60a5fa, #c4b5fd);
+            left: -220px;
+            bottom: -230px;
+        }
+
+        #home > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .home-text {
+            max-width: 600px;
+        }
+
+        .home-text h2 {
+            font-size: 25px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .home-text h1 {
+            font-size: clamp(46px, 6vw, 72px);
+            line-height: 1.05;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .highlight {
+            background: linear-gradient(
+                90deg,
+                #6d28d9,
+                #ec4899,
+                #f59e0b
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        #typingText {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: linear-gradient(
+                135deg,
+                rgba(124, 58, 237, 0.12),
+                rgba(236, 72, 153, 0.12)
+            );
+            border: 1px solid rgba(124, 58, 237, 0.15);
+            color: var(--secondary);
+            font-size: 20px;
+            font-weight: 700;
+            min-height: 35px;
+            margin-bottom: 20px;
+        }
+
+        .home-text p {
+            color: var(--text-light);
+            line-height: 1.9;
+            margin-bottom: 28px;
+            font-size: 16px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--secondary)
+            );
+            color: white;
+            padding: 15px 30px;
+            border-radius: 999px;
+            font-weight: 700;
+            box-shadow: 0 8px 22px rgba(91, 33, 182, 0.22);
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 30px rgba(91, 33, 182, 0.32);
+        }
+
+
+        /* =========================
+           SOCIAL MEDIA ICONS
+        ========================== */
+
+        .social-icons {
+            display: flex;
+            gap: 14px;
+            margin-top: 22px;
+        }
+
+        .social-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+            font-size: 21px;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 8px 20px rgba(91, 33, 182, 0.20);
+        }
+
+        .facebook {
+            background: linear-gradient(135deg, #1877f2, #0d47a1);
+        }
+
+        .instagram {
+            background: linear-gradient(
+                135deg,
+                #833ab4,
+                #fd1d1d,
+                #fcb045
+            );
+        }
+
+        .social-icon:hover {
+            transform: translateY(-6px) scale(1.12);
+        }
+
+
+        /* =========================
+           PROFILE IMAGE
+           FLOATING ANIMATION REMOVED
+        ========================== */
+
+        .profile-img {
+            width: 290px;
+            height: 290px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 7px solid rgba(255, 255, 255, 0.9);
+            outline: 0;
+            box-shadow:
+                0 25px 60px rgba(124, 58, 237, 0.25),
+                0 0 0 8px rgba(236, 72, 153, 0.16);
+
+            /* No floating animation */
+            animation: none;
+            transition: 0.35s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.03);
+        }
+
+
+        /* =========================
+           SECTION TITLES
+        ========================== */
+
+        .section-title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 55px;
+            color: var(--text);
+            position: relative;
+        }
+
+        .section-title span {
+            background: linear-gradient(
+                90deg,
+                var(--primary),
+                var(--secondary)
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 65px;
+            height: 4px;
+            margin: 15px auto 0;
+            border-radius: 10px;
+            background: linear-gradient(
+                90deg,
+                var(--primary),
+                var(--secondary)
+            );
+        }
+
+
+        /* =========================
+           ABOUT
+        ========================== */
+
+        #about {
+            background: linear-gradient(
+                180deg,
+                #ffffff 0%,
+                #faf8ff 100%
+            );
+        }
+
+        .about-container {
+            max-width: 1050px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .about-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(
+                145deg,
+                #ffffff,
+                #f8f7ff
+            );
+            padding: 35px;
+            border-radius: 18px;
+            border: 1px solid rgba(91, 33, 182, 0.08);
+            box-shadow: 0 10px 30px rgba(30, 41, 59, 0.07);
+            transition: 0.4s;
+        }
+
+        .about-card::before,
+        .achievement-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(
+                90deg,
+                #7c3aed,
+                #ec4899,
+                #f59e0b
+            );
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(91, 33, 182, 0.14);
+        }
+
+        .about-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--primary);
+            margin-bottom: 18px;
+            font-size: 21px;
+        }
+
+        .about-card h3 i {
+            width: 38px;
+            height: 38px;
+            display: inline-grid;
+            place-items: center;
+            border-radius: 11px;
+            background: linear-gradient(
+                135deg,
+                rgba(124, 58, 237, 0.12),
+                rgba(236, 72, 153, 0.14)
+            );
+            color: var(--primary);
+        }
+
+        .about-card p {
+            margin-bottom: 12px;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        .about-card strong {
+            color: var(--text);
+        }
+
+
+        /* =========================
+           GALLERY
+        ========================== */
+
+        #gallery {
+            background:
+                radial-gradient(
+                    circle at 12% 20%,
+                    rgba(124, 58, 237, 0.10),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 88% 80%,
+                    rgba(236, 72, 153, 0.10),
+                    transparent 28%
+                ),
+                linear-gradient(
+                    135deg,
+                    #f6f0ff,
+                    #fff2f8,
+                    #eef7ff
+                );
+        }
+
+        .gallery-carousel {
+            max-width: 980px;
+            margin: auto;
+            position: relative;
+        }
+
+        .gallery-viewport {
+            overflow: hidden;
+            border-radius: 24px;
+            padding: 8px;
+        }
+
+        .gallery-container {
+            display: flex;
+            gap: 0;
+            transition: transform 1.2s ease-in-out;
+            will-change: transform;
+        }
+
+        .gallery-item {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 500px;
+            border-radius: 22px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            background: #ffffff;
+            border: 5px solid rgba(255,255,255,.95);
+            box-shadow:
+                0 22px 55px rgba(30, 41, 59, 0.14),
+                0 0 0 1px rgba(124,58,237,.08);
+        }
+
+        .gallery-item::after {
+            content: "View ✦";
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: 1px;
+            background: linear-gradient(
+                135deg,
+                rgba(124,58,237,.72),
+                rgba(236,72,153,.72)
+            );
+            opacity: 0;
+            transition: .35s;
+            pointer-events: none;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .gallery-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border: 1px solid rgba(124,58,237,.12);
+            border-radius: 50%;
+            background: rgba(255,255,255,.96);
+            color: var(--primary);
+            font-size: 17px;
+            cursor: pointer;
+            z-index: 5;
+            box-shadow: 0 10px 25px rgba(30,41,59,.18);
+            transition: .3s;
+        }
+
+        .gallery-arrow:hover {
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--secondary)
+            );
+            color: white;
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .gallery-prev {
+            left: 20px;
+        }
+
+        .gallery-next {
+            right: 20px;
+        }
+
+        .gallery-dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 22px;
+        }
+
+        .gallery-dot {
+            width: 9px;
+            height: 9px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .gallery-dot.active {
+            width: 26px;
+            border-radius: 20px;
+            background: linear-gradient(
+                90deg,
+                var(--primary),
+                var(--secondary)
+            );
+        }
+
+
+        /* =========================
+           VIDEO HIGHLIGHTS
+        ========================== */
+
+        #video-highlights {
+            background: linear-gradient(
+                180deg,
+                #ffffff,
+                #faf8ff
+            );
+        }
+
+        .video-container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .video-card {
+            background: linear-gradient(
+                145deg,
+                #ffffff,
+                #f8f7ff
+            );
+            border-radius: 24px;
+            padding: 18px;
+            border: 1px solid rgba(124, 58, 237, 0.10);
+            box-shadow: 0 15px 40px rgba(30, 41, 59, 0.10);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .video-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(
+                90deg,
+                var(--primary),
+                var(--secondary),
+                var(--accent)
+            );
+        }
+
+        .video-wrapper {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: 18px;
+            background: #111827;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .video-info {
+            padding: 25px 10px 10px;
+            text-align: center;
+        }
+
+        .video-info h3 {
+            color: var(--primary-dark);
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .video-info p {
+            color: var(--text-light);
+            line-height: 1.8;
+            max-width: 700px;
+            margin: auto;
+        }
+
+
+        /* =========================
+           ACHIEVEMENTS
+        ========================== */
+
+        #achievements {
+            background: linear-gradient(
+                180deg,
+                #fff,
+                #f8f7ff
+            );
+        }
+
+        .achievement-container {
+            max-width: 1050px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .achievement-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(
+                145deg,
+                #ffffff,
+                #faf7ff
+            );
+            color: var(--text);
+            padding: 38px 28px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(91, 33, 182, 0.1);
+            box-shadow: 0 12px 30px rgba(30, 41, 59, 0.08);
+            transition: 0.4s;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-12px) scale(1.01);
+            box-shadow: 0 22px 45px rgba(91, 33, 182, 0.18);
+        }
+
+        .achievement-card .icon {
+            width: 70px;
+            height: 70px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 20px;
+            border-radius: 18px;
+            background: linear-gradient(
+                135deg,
+                rgba(124,58,237,.12),
+                rgba(236,72,153,.14)
+            );
+            color: var(--primary);
+            font-size: 28px;
+            box-shadow: inset 0 0 0 1px rgba(124,58,237,.08);
+        }
+
+        .achievement-card h3 {
+            justify-content: center;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
+
+        .achievement-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           CONTACTS
+        ========================== */
+
+        #contacts {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(236,72,153,.35),
+                    transparent 25%
+                ),
+                radial-gradient(
+                    circle at 90% 85%,
+                    rgba(124,58,237,.35),
+                    transparent 30%
+                ),
+                linear-gradient(
+                    135deg,
+                    #17113a,
+                    #35106d 48%,
+                    #7c1d54
+                );
+            color: white;
+        }
+
+        #contacts .section-title {
+            color: white;
+        }
+
+        #contacts .section-title span {
+            color: #d8b4fe;
+        }
+
+        #contacts .section-title::after {
+            background: linear-gradient(
+                90deg,
+                #d8b4fe,
+                #ffffff
+            );
+        }
+
+        .contact-container {
+            max-width: 950px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .contact-card {
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 28px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: 0.35s;
+            box-shadow: 0 15px 40px rgba(0,0,0,.12);
+        }
+
+        .contact-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(
+                180deg,
+                var(--primary),
+                var(--secondary)
+            );
+        }
+
+        .contact-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.16);
+            box-shadow: 0 22px 45px rgba(0,0,0,.2);
+        }
+
+        .contact-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: #e9d5ff;
+            margin-bottom: 12px;
+        }
+
+        .contact-card h3 i {
+            width: 38px;
+            height: 38px;
+            display: inline-grid;
+            place-items: center;
+            border-radius: 11px;
+            background: rgba(255,255,255,.12);
+            color: #e9d5ff;
+        }
+
+        .contact-card p,
+        .contact-card a {
+            color: #f8fafc;
+            line-height: 1.7;
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .contact-card a:hover {
+            color: #d8b4fe;
+        }
+
+
+        /* =========================
+           LIGHTBOX
+        ========================== */
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.92);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85%;
+            border-radius: 14px;
+            border: 4px solid white;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .close {
+            position: absolute;
+            top: 22px;
+            right: 40px;
+            color: white;
+            font-size: 42px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close:hover {
+            color: #d8b4fe;
+            transform: rotate(90deg);
+        }
+
+
+        /* =========================
+           BACK TO TOP
+        ========================== */
+
+        #topBtn {
+            display: none;
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 52px;
+            height: 52px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(
+                135deg,
+                #7c3aed,
+                #ec4899,
+                #f59e0b
+            );
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(91, 33, 182, 0.3);
+            z-index: 1500;
+            transition: 0.3s;
+        }
+
+        #topBtn:hover {
+            transform: translateY(-6px) scale(1.08);
+        }
+
+
+        /* =========================
+           SCROLL ANIMATION
+        ========================== */
+
+        .hidden {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* =========================
+           DARK MODE
+        ========================== */
+
+        body.dark {
+            background: var(--dark-bg);
+            color: white;
+        }
+
+        body.dark nav {
+            background: rgba(17, 24, 39, 0.94);
+        }
+
+        body.dark .nav-links a {
+            color: #e5e7eb;
+        }
+
+        body.dark .nav-links a:hover,
+        body.dark .nav-links a.active {
+            color: #d8b4fe;
+        }
+
+        body.dark #home {
+            background:
+                radial-gradient(
+                    circle at 80% 20%,
+                    rgba(236,72,153,.18),
+                    transparent 25%
+                ),
+                linear-gradient(
+                    135deg,
+                    #0f172a,
+                    #21123f,
+                    #3b174d
+                );
+        }
+
+        body.dark .home-text h2,
+        body.dark .home-text p {
+            color: #cbd5e1;
+        }
+
+        body.dark #about,
+        body.dark #achievements,
+        body.dark #video-highlights {
+            background: #111827;
+        }
+
+        body.dark #gallery {
+            background: linear-gradient(
+                135deg,
+                #1e1b4b,
+                #111827
+            );
+        }
+
+        body.dark .about-card,
+        body.dark .achievement-card,
+        body.dark .video-card {
+            background: var(--dark-card);
+            border-color: rgba(216, 180, 254, 0.1);
+            color: white;
+        }
+
+        body.dark .about-card p,
+        body.dark .achievement-card p,
+        body.dark .video-info p {
+            color: #cbd5e1;
+        }
+
+        body.dark .about-card strong {
+            color: white;
+        }
+
+        body.dark .achievement-card h3,
+        body.dark .section-title,
+        body.dark .video-info h3 {
+            color: white;
+        }
+
+        body.dark .gallery-item {
+            border-color: #334155;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            background: linear-gradient(
+                90deg,
+                #17113a,
+                #4c1d95,
+                #831843
+            );
+            color: #e9d5ff;
+            text-align: center;
+            padding: 20px;
+        }
+
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================== */
+
+        @media (max-width: 850px) {
+
+            nav {
+                padding: 10px 5%;
+                height: 70px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            #themeBtn {
+                width: 42px;
+                height: 42px;
+            }
+
+            .nav-right {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: 5%;
+                right: 5%;
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 12px;
+                background: rgba(255, 255, 255, 0.97);
+                backdrop-filter: blur(15px);
+                border-radius: 16px;
+                box-shadow: 0 15px 35px rgba(30, 41, 59, 0.15);
+                border: 1px solid rgba(124, 58, 237, 0.10);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links a {
+                display: block;
+                width: 100%;
+                padding: 13px 15px;
+                border-radius: 10px;
+            }
+
+            .nav-links a:hover,
+            .nav-links a.active {
+                background: rgba(124, 58, 237, 0.08);
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            body.dark .nav-links {
+                background: rgba(17, 24, 39, 0.98);
+            }
+
+            body.dark .nav-links a:hover,
+            body.dark .nav-links a.active {
+                background: rgba(124, 58, 237, 0.15);
+            }
+
+            section {
+                padding: 120px 7% 70px;
+            }
+
+            #home {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 35px;
+            }
+
+            .home-text h1 {
+                font-size: 42px;
+            }
+
+            .profile-img {
+                width: 230px;
+                height: 230px;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item {
+                height: 420px;
+            }
+
+            .gallery-prev {
+                left: 8px;
+            }
+
+            .gallery-next {
+                right: 8px;
+            }
+        }
+
+
+        @media (max-width: 500px) {
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .home-text h1 {
+                font-size: 36px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .close {
+                right: 20px;
+            }
+
+            .gallery-item {
+                height: 320px;
+            }
+
+            .gallery-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+
+            .gallery-prev {
+                left: 8px;
+            }
+
+            .gallery-next {
+                right: 8px;
+            }
+
+            .video-card {
+                padding: 12px;
+            }
+        }
+        /* =========================
+        CENTER CONTACT SECTION
+        ========================= */
+
+        #contacts {
+            text-align: center;
+        }
+
+        #contacts .contact-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            justify-content: center;
+            align-items: stretch;
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        #contacts .contact-card {
+            text-align: center;
+        }
+
+        #contacts .contact-card h3 {
+            justify-content: center;
+        }
+
+        #contacts .contact-card p,
+        #contacts .contact-card a {
+            display: block;
+            text-align: center;
+        }
+
+        /* Mobile */
+        @media (max-width: 850px) {
+            #contacts .contact-container {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+        }
+           
+    </style>
+    </head>
+
+
+    <body>
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================== -->
+
+    <nav>
+
+        <div class="logo">LD</div>
+
+        <ul class="nav-links" id="navLinks">
+
+            <li>
+                <a href="#home" class="active">Home</a>
+            </li>
+
+            <li>
+                <a href="#about">About</a>
+            </li>
+
+            <li>
+                <a href="#gallery">Gallery</a>
+            </li>
+
+            <li>
+                <a href="#video-highlights">Video Highlights</a>
+            </li>
+
+            <li>
+                <a href="#achievements">Achievements</a>
+            </li>
+
+            <li>
+                <a href="#contacts">Contacts</a>
+            </li>
+
+        </ul>
+
+
+        <div class="nav-right">
+
+            <!-- DARK MODE -->
+            <button id="themeBtn"
+                aria-label="Toggle dark mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <!-- MOBILE MENU -->
+            <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =========================
+         HOME
+    ========================== -->
+
+    <section id="home">
+
+        <div class="home-text hidden">
+
+            <h2>Hello, I am</h2>
+
+            <h1>
+                <span class="highlight">
+                    LENJEL DUAN
+                </span>
+            </h1>
+
+            <div id="typingText"></div>
+
+            <p>
+                Welcome to my personal portfolio! I am a student who
+                values learning, personal growth, meaningful experiences,
+                and continuous improvement. This portfolio reflects
+                some of the moments, achievements, and experiences
+                that have become part of my student journey.
+            </p>
+
+            <a href="#about" class="btn">
+                Know More About Me ↓
+            </a>
+
+
+            <!-- SOCIAL MEDIA -->
+
+            <div class="social-icons">
+
+                <a href="https://www.facebook.com/lenjel.duan"
+                    target="_blank"
+                    class="social-icon facebook"
+                    aria-label="Facebook">
+
+                    <i class="fa-brands fa-facebook-f"></i>
+
+                </a>
+
+                <a href="https://www.instagram.com/lnjl_du1"
+                    target="_blank"
+                    class="social-icon instagram"
+                    aria-label="Instagram">
+
+                    <i class="fa-brands fa-instagram"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROFILE IMAGE -->
+
+        <div class="hidden">
+
+            <img src="pictures/pic1.jpg"
+                alt="Lenjel Duan Profile Picture"
+                class="profile-img">
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         ABOUT
+    ========================== -->
+
+    <section id="about">
+
+        <h2 class="section-title hidden">
+            About <span>Me</span>
+        </h2>
+
+
+        <div class="about-container">
+
+            <div class="about-card hidden">
+
+                <h3>
+                    <i class="fa-solid fa-user"></i>
+                    About Me
+                </h3>
+
+                <p>
+                    I am Lenjel Duan, a BS Information Technology student
+                    who believes that being a student is not only about
+                    academics, but also about discovering yourself,
+                    building meaningful experiences, and learning from
+                    the people and situations around you.
+                </p>
+
+                <p>
+                    Throughout my college journey, I have had opportunities
+                    to participate in different activities, take on
+                    responsibilities, and challenge myself to become
+                    a better version of myself.
+                </p>
+
+                <p>
+                    I value perseverance, responsibility, teamwork,
+                    and continuous learning. As I continue my studies,
+                    I hope to grow not only academically but also
+                    personally and professionally.
+                </p>
+
+            </div>
+
+
+            <div class="about-card hidden">
+
+                <h3>
+                    <i class="fa-solid fa-id-card"></i>
+                    Student Profile
+                </h3>
+
+                <p>
+                    <strong>Full Name:</strong>
+                    LENJEL L. DUAN
+                </p>
+
+                <p>
+                    <strong>Age:</strong>
+                    21
+                </p>
+
+                <p>
+                    <strong>Address:</strong>
+                    INABANGA, BOHOL
+                </p>
+
+                <p>
+                    <strong>Course:</strong>
+                    BS INFORMATION TECHNOLOGY
+                </p>
+
+                <p>
+                    <strong>School:</strong>
+                    BUENAVISTA COMMUNITY COLLEGE
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         GALLERY
+    ========================== -->
+
+    <section id="gallery">
+
+        <h2 class="section-title hidden">
+            My <span>Gallery</span>
+        </h2>
+
+
+        <div class="gallery-carousel hidden">
+
+            <button class="gallery-arrow gallery-prev"
+                aria-label="Previous photo">
+
+                <i class="fa-solid fa-chevron-left"></i>
+
+            </button>
+
+
+            <div class="gallery-viewport">
+
+                <div class="gallery-container">
+
+                    <div class="gallery-item">
+                        <img src="pictures/pic2.jpg"
+                            alt="Student Moment 1">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="pictures/pic3.jpg"
+                            alt="Student Moment 2">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="pictures/pic4.jpg"
+                            alt="Student Moment 3">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="pictures/pic5.jpg"
+                            alt="Student Moment 4">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="pictures/pic6.jpg"
+                            alt="Student Moment 5">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="pictures/pic7.jpg"
+                            alt="Student Moment 6">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="pictures/pic8.jpg"
+                            alt="Student Moment 7">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="pictures/pic9.jpg"
+                            alt="Student Moment 8">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button class="gallery-arrow gallery-next"
+                aria-label="Next photo">
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+            </button>
+
+
+            <div class="gallery-dots"
+                aria-label="Gallery navigation">
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+   <!-- =========================
+     VIDEO HIGHLIGHTS
+    ========================== -->
+
+<section id="video-highlights">
+
+    <h2 class="section-title hidden">
+        Video <span>Highlights</span>
+    </h2>
+
+    <div class="video-container">
+
+        <!-- VIDEO 1 -->
+        <div class="video-card hidden">
+
+            <div class="video-wrapper">
+                <video controls>
+                    <source src="videos/vid1.mp4" type="video/mp4">
+
+                    Your browser does not support the video element.
+                </video>
+            </div>
+
+            <div class="video-info">
+                <h3>Pasigarbu 2024 Champion</h3>
+
+                <p>
+                    A collection of memorable moments, activities,
+                    and experiences throughout my journey as a student.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- VIDEO 2 -->
+        <div class="video-card hidden">
+
+            <div class="video-wrapper">
+                <video controls>
+                    <source src="videos/vid2.mp4" type="video/mp4">
+
+                    Your browser does not support the video element.
+                </video>
+            </div>
+
+            <div class="video-info">
+                <h3>ROTC POSE 2024</h3>
+
+                <p>
+                    Some memorable moments and experiences from my
+                    life and activities as a student.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- =========================
+         ACHIEVEMENTS
+    ========================== -->
+
+    <section id="achievements">
+
+        <h2 class="section-title hidden">
+            My <span>Achievements</span>
+        </h2>
+
+
+        <div class="achievement-container">
+
+
+            <!-- DEAN'S LIST -->
+
+            <div class="achievement-card hidden">
+
+                <div class="icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+
+                <h3>
+                    Dean's List
+                </h3>
+
+                <p>
+                    Recognized as a Dean's Lister for academic excellence
+                    across multiple academic years.
+                </p>
+
+            </div>
+
+
+            <!-- ROTC -->
+
+            <div class="achievement-card hidden">
+
+                <div class="icon">
+                    <i class="fa-solid fa-medal"></i>
+                </div>
+
+                <h3>
+                    ROTC – POSE
+                </h3>
+
+                <p>
+                    Participated as a member of the 2nd Battalion ROTC
+                    for POSE (Presentation of Staffs and Escorts).
+                </p>
+
+            </div>
+
+
+            <!-- CODE HEX -->
+
+            <div class="achievement-card hidden">
+
+                <div class="icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <h3>
+                    Code Hex Assistant Secretary
+                </h3>
+
+                <p>
+                    Served as an Assistant Secretary of Code Hex,
+                    contributing to the organization's activities
+                    and operations.
+                </p>
+
+            </div>
+
+
+            <!-- PASIGARBU -->
+
+            <div class="achievement-card hidden">
+
+                <div class="icon">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+
+                <h3>
+                    Pasigarbu Champion
+                </h3>
+
+                <p>
+                    Became a champion with the IT Department in the yearly
+                    dance presentation during Intramurals Day – Pasigarbu.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         CONTACTS
+    ========================== -->
+
+    <section id="contacts">
+
+        <h2 class="section-title hidden">
+            Contact <span>Me</span>
+        </h2>
+
+
+        <div class="contact-container">
+
+
+            <div class="contact-card hidden">
+
+                <h3>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Home Address
+                </h3>
+
+                <p>
+                    Inabanga, Bohol
+                </p>
+
+            </div>
+
+
+            <div class="contact-card hidden">
+
+                <h3>
+                    <i class="fa-solid fa-envelope"></i>
+                    Email
+                </h3>
+
+                <a href="mailto:lenjelduan@gmail.com">
+                    lenjelduan@gmail.com
+                </a>
+
+            </div>
+
+
+            <div class="contact-card hidden">
+
+                <h3>
+                    <i class="fa-solid fa-phone"></i>
+                    Mobile Number
+                </h3>
+
+                <a href="tel:+639095104283">
+                    +639095104283
+                </a>
+
+            </div>
+
+
+            <div class="contact-card hidden">
+
+                <h3>
+                    <i class="fa-brands fa-facebook"></i>
+                    Facebook
+                </h3>
+
+                <a href="https://www.facebook.com/lenjel.duan"
+                    target="_blank">
+
+                    Lenjel Logrosa Duan
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         LIGHTBOX
+    ========================== -->
+
+    <div class="lightbox" id="lightbox">
+
+        <span class="close"
+            id="closeLightbox">
+            &times;
+        </span>
+
+        <img id="lightboxImage"
+            src=""
+            alt="Large Image">
+
+    </div>
+
+
+
+    <!-- =========================
+         BACK TO TOP
+    ========================== -->
+
+    <button id="topBtn">
+        ↑
+    </button>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <p>
+            © 2026 LD | Personal Portfolio
+        </p>
+
+    </footer>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+
+        /* =========================
+           TYPING EFFECT
+        ========================== */
+
+        const typingText =
+            document.getElementById("typingText");
+
+        const textArray = [
+            "BS Information Technology Student",
+            "Lifelong Learner",
+            "Goal-Oriented Student",
+            "Future Professional"
+        ];
+
+        let textIndex = 0;
+        let characterIndex = 0;
+        let deleting = false;
+
+
+        function typeEffect() {
+
+            const currentText =
+                textArray[textIndex];
+
+
+            if (!deleting) {
+
+                typingText.textContent =
+                    currentText.substring(
+                        0,
+                        characterIndex + 1
+                    );
+
+                characterIndex++;
+
+
+                if (
+                    characterIndex ===
+                    currentText.length
+                ) {
+
+                    deleting = true;
+
+                    setTimeout(
+                        typeEffect,
+                        1500
+                    );
+
+                    return;
+                }
+
+            } else {
+
+                typingText.textContent =
+                    currentText.substring(
+                        0,
+                        characterIndex - 1
+                    );
+
+                characterIndex--;
+
+
+                if (characterIndex === 0) {
+
+                    deleting = false;
+
+                    textIndex =
+                        (textIndex + 1) %
+                        textArray.length;
+
+                }
+
+            }
+
+
+            setTimeout(
+                typeEffect,
+                deleting ? 100 : 180
+            );
+        }
+
+
+        typeEffect();
+
+
+
+        /* =========================
+           MOBILE MENU
+        ========================== */
+
+        const menuToggle =
+            document.getElementById("menuToggle");
+
+        const navLinks =
+            document.getElementById("navLinks");
+
+
+        menuToggle.addEventListener(
+            "click",
+            function () {
+
+                navLinks.classList.toggle("open");
+
+                const isOpen =
+                    navLinks.classList.contains("open");
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    isOpen
+                );
+
+
+                if (isOpen) {
+
+                    menuToggle.innerHTML =
+                        '<i class="fa-solid fa-xmark"></i>';
+
+                } else {
+
+                    menuToggle.innerHTML =
+                        '<i class="fa-solid fa-bars"></i>';
+
+                }
+
+            }
+        );
+
+
+        /* Close mobile menu after clicking a link */
+
+        navLinks.querySelectorAll("a")
+            .forEach(function (link) {
+
+                link.addEventListener(
+                    "click",
+                    function () {
+
+                        navLinks.classList.remove("open");
+
+                        menuToggle.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+
+                        menuToggle.innerHTML =
+                            '<i class="fa-solid fa-bars"></i>';
+
+                    }
+                );
+
+            });
+
+
+
+        /* =========================
+           DARK MODE
+        ========================== */
+
+        const themeBtn =
+            document.getElementById("themeBtn");
+
+
+        themeBtn.addEventListener(
+            "click",
+            function () {
+
+                document.body.classList.toggle("dark");
+
+
+                if (
+                    document.body.classList.contains("dark")
+                ) {
+
+                    themeBtn.innerHTML =
+                        '<i class="fa-solid fa-sun"></i>';
+
+                } else {
+
+                    themeBtn.innerHTML =
+                        '<i class="fa-solid fa-moon"></i>';
+
+                }
+
+            }
+        );
+
+
+
+        /* =========================
+           BACK TO TOP
+        ========================== */
+
+        const topBtn =
+            document.getElementById("topBtn");
+
+
+        window.addEventListener(
+            "scroll",
+            function () {
+
+                if (window.scrollY > 300) {
+
+                    topBtn.style.display =
+                        "block";
+
+                } else {
+
+                    topBtn.style.display =
+                        "none";
+
+                }
+
+            }
+        );
+
+
+        topBtn.addEventListener(
+            "click",
+            function () {
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+            }
+        );
+
+
+
+        /* =========================
+           GALLERY CAROUSEL
+        ========================== */
+
+        const galleryTrack =
+            document.querySelector(
+                ".gallery-container"
+            );
+
+        const galleryItems =
+            document.querySelectorAll(
+                ".gallery-item"
+            );
+
+        const galleryPrev =
+            document.querySelector(
+                ".gallery-prev"
+            );
+
+        const galleryNext =
+            document.querySelector(
+                ".gallery-next"
+            );
+
+        const galleryDots =
+            document.querySelector(
+                ".gallery-dots"
+            );
+
+
+        let galleryIndex = 0;
+        let galleryTimer;
+        let galleryIsAnimating = false;
+
+        const originalSlideCount =
+            galleryItems.length;
+
+
+        /* Clone first slide */
+
+        const firstSlideClone =
+            galleryItems[0].cloneNode(true);
+
+        galleryTrack.appendChild(
+            firstSlideClone
+        );
+
+
+        function updateGallery(
+            animate = true
+        ) {
+
+            galleryTrack.style.transition =
+                animate
+                    ? "transform 1.2s ease-in-out"
+                    : "none";
+
+
+            galleryTrack.style.transform =
+                `translateX(-${galleryIndex * 100}%)`;
+
+
+            const dots =
+                galleryDots.querySelectorAll(
+                    ".gallery-dot"
+                );
+
+
+            dots.forEach(
+                function (dot, index) {
+
+                    dot.classList.toggle(
+                        "active",
+                        index ===
+                        (
+                            galleryIndex %
+                            originalSlideCount
+                        )
+                    );
+
+                }
+            );
+
+        }
+
+
+        function createGalleryDots() {
+
+            galleryDots.innerHTML = "";
+
+
+            for (
+                let i = 0;
+                i < originalSlideCount;
+                i++
+            ) {
+
+                const dot =
+                    document.createElement(
+                        "button"
+                    );
+
+                dot.className =
+                    "gallery-dot";
+
+
+                dot.setAttribute(
+                    "aria-label",
+                    `Go to slide ${i + 1}`
+                );
+
+
+                dot.addEventListener(
+                    "click",
+                    function () {
+
+                        galleryIndex = i;
+
+                        updateGallery(true);
+
+                        restartGalleryTimer();
+
+                    }
+                );
+
+
+                galleryDots.appendChild(dot);
+
+            }
+
+        }
+
+
+        function moveGallery(direction) {
+
+            if (galleryIsAnimating)
+                return;
+
+
+            galleryIsAnimating = true;
+
+
+            if (direction > 0) {
+
+                galleryIndex++;
+
+                updateGallery(true);
+
+            } else {
+
+                if (galleryIndex === 0) {
+
+                    galleryTrack.style.transition =
+                        "none";
+
+                    galleryIndex =
+                        originalSlideCount;
+
+                    galleryTrack.style.transform =
+                        `translateX(-${galleryIndex * 100}%)`;
+
+
+                    requestAnimationFrame(
+                        function () {
+
+                            requestAnimationFrame(
+                                function () {
+
+                                    galleryIndex =
+                                        originalSlideCount - 1;
+
+                                    updateGallery(true);
+
+                                }
+                            );
+
+                        }
+                    );
+
+                } else {
+
+                    galleryIndex--;
+
+                    updateGallery(true);
+
+                }
+
+            }
+
+
+            setTimeout(
+                function () {
+
+                    if (
+                        galleryIndex ===
+                        originalSlideCount
+                    ) {
+
+                        galleryIndex = 0;
+
+                        updateGallery(false);
+
+                    }
+
+                    galleryIsAnimating = false;
+
+                },
+                1250
+            );
+
+
+            restartGalleryTimer();
+
+        }
+
+
+        function startGalleryTimer() {
+
+            clearInterval(
+                galleryTimer
+            );
+
+
+            galleryTimer =
+                setInterval(
+                    function () {
+
+                        moveGallery(1);
+
+                    },
+                    6500
+                );
+
+        }
+
+
+        function restartGalleryTimer() {
+
+            clearInterval(
+                galleryTimer
+            );
+
+            startGalleryTimer();
+
+        }
+
+
+        galleryNext.addEventListener(
+            "click",
+            function () {
+
+                moveGallery(1);
+
+            }
+        );
+
+
+        galleryPrev.addEventListener(
+            "click",
+            function () {
+
+                moveGallery(-1);
+
+            }
+        );
+
+
+        const galleryCarousel =
+            document.querySelector(
+                ".gallery-carousel"
+            );
+
+
+        galleryCarousel.addEventListener(
+            "mouseenter",
+            function () {
+
+                clearInterval(
+                    galleryTimer
+                );
+
+            }
+        );
+
+
+        galleryCarousel.addEventListener(
+            "mouseleave",
+            function () {
+
+                restartGalleryTimer();
+
+            }
+        );
+
+
+        createGalleryDots();
+
+        updateGallery(false);
+
+        startGalleryTimer();
+
+
+
+        /* =========================
+           LIGHTBOX
+        ========================== */
+
+        const galleryImages =
+            document.querySelectorAll(
+                ".gallery-item img"
+            );
+
+        const lightbox =
+            document.getElementById(
+                "lightbox"
+            );
+
+        const lightboxImage =
+            document.getElementById(
+                "lightboxImage"
+            );
+
+        const closeLightbox =
+            document.getElementById(
+                "closeLightbox"
+            );
+
+
+        galleryImages.forEach(
+            function (image) {
+
+                image.addEventListener(
+                    "click",
+                    function () {
+
+                        lightbox.style.display =
+                            "flex";
+
+                        lightboxImage.src =
+                            image.src;
+
+                    }
+                );
+
+            }
+        );
+
+
+        closeLightbox.addEventListener(
+            "click",
+            function () {
+
+                lightbox.style.display =
+                    "none";
+
+            }
+        );
+
+
+        lightbox.addEventListener(
+            "click",
+            function (event) {
+
+                if (
+                    event.target ===
+                    lightbox
+                ) {
+
+                    lightbox.style.display =
+                        "none";
+
+                }
+
+            }
+        );
+
+
+
+        /* =========================
+           SCROLL ANIMATION
+        ========================== */
+
+        const hiddenElements =
+            document.querySelectorAll(
+                ".hidden"
+            );
+
+
+        const observer =
+            new IntersectionObserver(
+                function (entries) {
+
+                    entries.forEach(
+                        function (entry) {
+
+                            if (
+                                entry.isIntersecting
+                            ) {
+
+                                entry.target.classList.add(
+                                    "show"
+                                );
+
+                            }
+
+                        }
+                    );
+
+                },
+                {
+                    threshold: 0.15
+                }
+            );
+
+
+        hiddenElements.forEach(
+            function (element) {
+
+                observer.observe(
+                    element
+                );
+
+            }
+        );
+
+
+
+        /* =========================
+           ACTIVE NAVIGATION
+        ========================== */
+
+        const sections =
+            document.querySelectorAll(
+                "section"
+            );
+
+        const navLinkItems =
+            document.querySelectorAll(
+                ".nav-links a"
+            );
+
+
+        window.addEventListener(
+            "scroll",
+            function () {
+
+                let currentSection = "";
+
+
+                sections.forEach(
+                    function (section) {
+
+                        const sectionTop =
+                            section.offsetTop - 150;
+
+                        const sectionHeight =
+                            section.clientHeight;
+
+
+                        if (
+                            window.scrollY >=
+                                sectionTop &&
+                            window.scrollY <
+                                sectionTop +
+                                sectionHeight
+                        ) {
+
+                            currentSection =
+                                section.getAttribute(
+                                    "id"
+                                );
+
+                        }
+
+                    }
+                );
+
+
+                navLinkItems.forEach(
+                    function (link) {
+
+                        link.classList.remove(
+                            "active"
+                        );
+
+
+                        if (
+                            link.getAttribute(
+                                "href"
+                            ) ===
+                            "#" + currentSection
+                        ) {
+
+                            link.classList.add(
+                                "active"
+                            );
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
